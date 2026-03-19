@@ -11,12 +11,14 @@
             dueDates: '<'
         },
         templateUrl: 'app/components/card/metadata/card-metadata.html',
-        controller: ['Card', 'User', 'StompClient', 'Notification', 'Board', 'BulkOperations', CardMetadataController]
+        controller: ['Card', 'User', 'StompClient', 'Notification', 'Board', 'BulkOperations', 'EventBus', CardMetadataController]
     });
 
     var COMPONENT_PERMISSIONS = ['UPDATE_CARD', 'MOVE_CARD'];
 
-    function CardMetadataController(Card, User, StompClient, Notification, Board, BulkOperations) {
+    var CARD_COLORS = ['#eb5a46', '#ff9f1a', '#f2d600', '#61bd4f', '#0079bf', '#c377e0'];
+
+    function CardMetadataController(Card, User, StompClient, Notification, Board, BulkOperations, EventBus) {
         var ctrl = this;
         //
 
@@ -26,6 +28,9 @@
         ctrl.hasClosedMilestones = hasClosedMilestones;
         ctrl.setMilestone = setMilestone;
         ctrl.removeMilestone = removeMilestone;
+        ctrl.cardColors = CARD_COLORS;
+        ctrl.setColor = setColor;
+        ctrl.removeColor = removeColor;
         //
 
         var stompSubscription = angular.noop;
@@ -143,6 +148,20 @@
             BulkOperations.removeMilestone(currentCard());
         }
         // ----
+
+        function setColor(color) {
+            Card.updateColor(ctrl.card.id, color).then(function () {
+                ctrl.card.color = color;
+                EventBus.emit('refreshCardCache-' + ctrl.card.id, true);
+            });
+        }
+
+        function removeColor() {
+            Card.removeColor(ctrl.card.id).then(function () {
+                ctrl.card.color = null;
+                EventBus.emit('refreshCardCache-' + ctrl.card.id, true);
+            });
+        }
 
         function loadUserPermissions() {
             User.hasPermissions(COMPONENT_PERMISSIONS, ctrl.project.shortName).then(function (permissions) {

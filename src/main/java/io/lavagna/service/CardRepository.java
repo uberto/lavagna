@@ -135,6 +135,11 @@ public class CardRepository {
 		return findBy(cardId);
 	}
 
+	@Transactional(readOnly = false)
+	public void updateCardColor(int cardId, String color) {
+		queries.updateCardColor(cardId, color);
+	}
+
 	/**
 	 * Returns the new Card
 	 *

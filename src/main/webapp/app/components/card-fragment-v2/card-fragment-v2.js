@@ -80,6 +80,10 @@
             container.className += ' lvg-card-fragment-v2--not-draggable';
         }
 
+        if (ctrl.card.color) {
+            container.style.borderTop = '4px solid ' + ctrl.card.color;
+        }
+
         ctrl.$onDestroy = function () {
             headCtrl.$onDestroy();
             dataInfoCtrl.$onDestroy();

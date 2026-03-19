@@ -196,6 +196,14 @@
                 return $http.get('api/card-data/activity/' + id).then(extractData);
             },
 
+            updateColor: function (cardId, color) {
+                return $http.post('api/card/' + cardId + '/color', {color: color}).then(extractData);
+            },
+
+            removeColor: function (cardId) {
+                return $http['delete']('api/card/' + cardId + '/color').then(extractData);
+            },
+
             isWatchedByUser: function (labels, userId) {
                 return isInCardLabels(labels, 'WATCHED_BY', userId);
             },

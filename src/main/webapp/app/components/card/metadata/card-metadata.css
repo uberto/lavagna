@@ -64,3 +64,27 @@
     height: 30px;
     min-height: 30px;
 }
+
+.lvg-card-color-picker {
+    padding-top: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.lvg-card-color-swatch {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+    margin-right: 6px;
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+
+.lvg-card-color-swatch:hover {
+    opacity: 0.8;
+}
+
+.lvg-card-color-swatch--active {
+    border-color: rgba(0, 0, 0, 0.5);
+}

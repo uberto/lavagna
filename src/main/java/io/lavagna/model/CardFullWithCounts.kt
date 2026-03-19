@@ -26,7 +26,7 @@ import java.io.DataOutputStream
 import java.io.IOException
 import java.util.*
 
-class CardFullWithCounts(cardInfo: CardFull, val counts: Map<String, CardDataCount>?, labels: List<LabelAndValue>?) : CardFull(cardInfo.id, cardInfo.name, cardInfo.sequence, cardInfo.order, cardInfo.columnId, cardInfo.userId, cardInfo.createTime, cardInfo.lastUpdateUserId, cardInfo.lastUpdateTime, cardInfo.columnDefinition, cardInfo.boardShortName, cardInfo.projectShortName) {
+class CardFullWithCounts(cardInfo: CardFull, val counts: Map<String, CardDataCount>?, labels: List<LabelAndValue>?) : CardFull(cardInfo.id, cardInfo.name, cardInfo.sequence, cardInfo.order, cardInfo.columnId, cardInfo.userId, cardInfo.createTime, cardInfo.lastUpdateUserId, cardInfo.lastUpdateTime, cardInfo.columnDefinition, cardInfo.boardShortName, cardInfo.projectShortName, cardInfo.color) {
 
     val creationUser: Int?
     val creationDate: Date

@@ -179,6 +179,18 @@ public class CardController {
 	}
 
 	@ExpectPermission(Permission.UPDATE_CARD)
+	@RequestMapping(value = "/api/card/{cardId}/color", method = RequestMethod.POST)
+	public void updateCardColor(@PathVariable("cardId") int id, @RequestBody CardColorData colorData) {
+		cardService.updateCardColor(id, colorData.getColor());
+	}
+
+	@ExpectPermission(Permission.UPDATE_CARD)
+	@RequestMapping(value = "/api/card/{cardId}/color", method = RequestMethod.DELETE)
+	public void removeCardColor(@PathVariable("cardId") int id) {
+		cardService.updateCardColor(id, null);
+	}
+
+	@ExpectPermission(Permission.UPDATE_CARD)
 	@RequestMapping(value = "/api/card/{cardId}", method = RequestMethod.POST)
 	public void updateCardName(@PathVariable("cardId") int id, @RequestBody CardData updateCard, User user) {
 
@@ -375,6 +387,18 @@ public class CardController {
             this.newContainer = newContainer;
         }
     }
+
+	public static class CardColorData {
+		private String color;
+
+		public String getColor() {
+			return color;
+		}
+
+		public void setColor(String color) {
+			this.color = color;
+		}
+	}
 
 	public static class CardIds {
 		private List<Integer> cardIds;

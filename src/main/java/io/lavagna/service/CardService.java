@@ -135,6 +135,11 @@ public class CardService {
     }
 
     @Transactional(readOnly = false)
+    public void updateCardColor(int cardId, String color) {
+        cardRepository.updateCardColor(cardId, color);
+    }
+
+    @Transactional(readOnly = false)
     public Card cloneCard(int cardToCopyId, int columnId, User user) {
         Card cardToCopy = cardRepository.findBy(cardToCopyId);
 
