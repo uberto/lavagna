@@ -156,6 +156,27 @@
                     </div>
                 </div>
             </div>
+            <md-divider></md-divider>
+
+            <div class="lvg-card-metadata__item flex column" data-lvg-has-permission="UPDATE_CARD">
+                <div class="flex">
+                    <span class="lvg-card-metadata__item-name" data-translate>card.metadata.color</span>
+                </div>
+                <div class="row row-inherit start-xs middle-xs lvg-card-color-picker">
+                    <span ng-repeat="c in $ctrl.cardColors"
+                          class="lvg-card-color-swatch"
+                          ng-style="{'background-color': c}"
+                          ng-class="{'lvg-card-color-swatch--active': $ctrl.card.color === c}"
+                          ng-click="$ctrl.setColor(c)">
+                    </span>
+                    <md-button class="lvg-small-icon-button"
+                               ng-if="$ctrl.card.color"
+                               ng-click="$ctrl.removeColor()">
+                        <md-tooltip><span translate>card.metadata.color.remove.tooltip</span></md-tooltip>
+                        <md-icon md-svg-icon="close"></md-icon>
+                    </md-button>
+                </div>
+            </div>
         </div>
     </md-card-content>
 </md-card>

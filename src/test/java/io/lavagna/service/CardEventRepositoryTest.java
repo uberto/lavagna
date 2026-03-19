@@ -74,10 +74,10 @@ public class CardEventRepositoryTest {
 		Helper.createUser(userRepository, "test", "test-user2");
 		user = userRepository.findUserByName("test", "test-user");
 		user2 = userRepository.findUserByName("test", "test-user2");
-		Project p = projectService.create("test", "TEST", "desc");
+		Project p = projectService.create("test", "TST1", "desc");
 		Board board = boardRepository.createNewBoard("test-board", "TEST-BRD", null, p.getId());
 		List<BoardColumnDefinition> definitions = projectService.findColumnDefinitionsByProjectId(projectService
-				.findByShortName("TEST").getId());
+				.findByShortName("TST1").getId());
 		BoardColumn col1 = boardColumnRepository
 				.addColumnToBoard("col1", definitions.get(0).getId(), BoardColumnLocation.BOARD, board.getId());
 		cardService.createCard("card1", col1.getId(), new Date(), user);

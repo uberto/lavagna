@@ -31,6 +31,8 @@ import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.junit4.SpringJUnit4ClassRunner;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Collections;
+
 import java.util.Date;
 import java.util.List;
 import java.util.Set;
@@ -91,7 +93,7 @@ public class NotificationServiceTest {
 	@Before
 	public void prepare() {
 
-		configurationRepository.insert(Key.BASE_APPLICATION_URL, "https://base.application.lavagna.io/");
+		configurationRepository.updateOrCreate(Collections.singletonList(new ConfigurationKeyValue(Key.BASE_APPLICATION_URL, "https://base.application.lavagna.io/")));
 
 		userRepository.createUser("test", "test-user", null,"test@test.test", "display name", true);
 		user = userRepository.findUserByName("test", "test-user");
@@ -99,8 +101,8 @@ public class NotificationServiceTest {
         userRepository.createUser("test", "other-user", null,"other@test.test", "display name", true);
         otherUser = userRepository.findUserByName("test", "other-user");
 
-		Project project = projectService.create("test", "TEST", "desc");
-		board = boardRepository.createNewBoard("test-board", "TEST-BRD", null, project.getId());
+		Project project = projectService.create("test", "TST2", "desc");
+		board = boardRepository.createNewBoard("test-board", "TST2-BRD", null, project.getId());
 
 		List<BoardColumnDefinition> definitions = projectService.findColumnDefinitionsByProjectId(project.getId());
 		boardColumnRepository.addColumnToBoard("col1", definitions.get(0).getId(), BoardColumnLocation.BOARD,
@@ -146,15 +148,19 @@ public class NotificationServiceTest {
 
 		cardDataService.createComment(card2.getId(), "first comment on card 2", creationDate, user.getId());
 
-		MailConfig mc = mock(MailConfig.class);
-		when(mc.getMinimalConfigurationPresent()).thenReturn(true);
-		when(mc.getFrom()).thenReturn("from@lavagna.io");
+		final String[] capturedTo = new String[1];
+		final String[] capturedSubject = new String[1];
+		MailConfig mc = new MailConfig("localhost", 25, "smtp", "user", "pass", "from@lavagna.io", null) {
+			@Override
+			public void send(String to, String subject, String text, String html) {
+				capturedTo[0] = to;
+				capturedSubject[0] = subject;
+			}
+		};
 		notificationService.notifyUser(user.getId(), new Date(), true, mc);
 
-		verify(mc).send(
-				eq("test@test.test"),
-				eq("Lavagna: TEST-BRD-1, TEST-BRD-2"),
-				any(String.class), any(String.class));
+		Assert.assertEquals("test@test.test", capturedTo[0]);
+		Assert.assertEquals("Lavagna: TST2-BRD-1, TST2-BRD-2", capturedSubject[0]);
 	}
 
     @Test
@@ -173,14 +179,18 @@ public class NotificationServiceTest {
 
         cardDataService.createComment(card2.getId(), "first comment on card 2", creationDate, otherUser.getId());
 
-        MailConfig mc = mock(MailConfig.class);
-        when(mc.getMinimalConfigurationPresent()).thenReturn(true);
-        when(mc.getFrom()).thenReturn("from@lavagna.io");
+      		final String[] capturedTo = new String[1];
+        final String[] capturedSubject = new String[1];
+        MailConfig mc = new MailConfig("localhost", 25, "smtp", "user", "pass", "from@lavagna.io", null) {
+            @Override
+            public void send(String to, String subject, String text, String html) {
+                capturedTo[0] = to;
+                capturedSubject[0] = subject;
+            }
+        };
         notificationService.notifyUser(user.getId(), new Date(), true, mc);
 
-        verify(mc).send(
-            eq("test@test.test"),
-            eq("Lavagna: TEST-BRD-2"),
-            any(String.class), any(String.class));
+        Assert.assertEquals("test@test.test", capturedTo[0]);
+        Assert.assertEquals("Lavagna: TST2-BRD-2", capturedSubject[0]);
     }
 }

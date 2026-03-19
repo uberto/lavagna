@@ -29,4 +29,5 @@ open class CardFull(
         @Column("CREATE_TIME") val createTime: Date, //
         @Column("LAST_UPDATE_USER") val lastUpdateUserId: Int?, @Column("LAST_UPDATE_TIME") val lastUpdateTime: Date?,
         @Column("BOARD_COLUMN_DEFINITION_VALUE") val columnDefinition: ColumnDefinition,
-        @Column("BOARD_SHORT_NAME") val boardShortName: String, @Column("PROJECT_SHORT_NAME") val projectShortName: String) : Card(id, name, sequence, order, columnId, createUserId)
+        @Column("BOARD_SHORT_NAME") val boardShortName: String, @Column("PROJECT_SHORT_NAME") val projectShortName: String,
+        @Column("CARD_COLOR") val color: String?) : Card(id, name, sequence, order, columnId, createUserId)

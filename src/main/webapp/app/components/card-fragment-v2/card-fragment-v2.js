@@ -80,9 +80,23 @@
             container.className += ' lvg-card-fragment-v2--not-draggable';
         }
 
+        if (ctrl.card.color) {
+            container.style.backgroundColor = ctrl.card.color;
+        }
+
+        // Listen for card cache refresh to update color immediately on the board
+        var unbindCardCache = EventBus.on('refreshCardCache-' + ctrl.card.id, function () {
+            // Force reload to pick up latest color without waiting for STOMP invalidation
+            CardCache.card(ctrl.card.id, true).then(function (c) {
+                ctrl.card = c;
+                container.style.backgroundColor = ctrl.card.color ? ctrl.card.color : '';
+            });
+        });
+
         ctrl.$onDestroy = function () {
             headCtrl.$onDestroy();
             dataInfoCtrl.$onDestroy();
+            unbindCardCache();
         };
     }
 
