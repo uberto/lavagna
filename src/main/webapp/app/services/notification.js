@@ -6,38 +6,44 @@
     services.factory('Notification', function ($rootScope, $timeout) {
         var notifications = [];
 
+        function clearNotifications() {
+            notifications.length = 0;
+        }
+
+        function removeNotification(notification) {
+            var index = notifications.indexOf(notification);
+
+            if (index !== -1) {
+                notifications.splice(index, 1);
+            }
+        }
+
         $rootScope.$on('$stateChangeSuccess', function () {
-            notifications.length = 0; // empty
+            clearNotifications();
         });
 
         return {
             addNotification: function (_type, _data, _dismissable, _undo, _undoFn) {
+                clearNotifications();
                 notifications.push({event: _data, type: _type, dismissable: _dismissable, undo: _undo, undoFn: _undoFn, acknowledge: function () {
-                    var index = notifications.indexOf(this);
-
-                    notifications.splice(index, 1);
+                    removeNotification(this);
                 }
                 });
             },
             addAutoAckNotification: function (_type, _data, _undo) {
+                clearNotifications();
                 var notification = {event: _data, type: _type, undo: _undo, acknowledge: function () {
-                    var index = notifications.indexOf(this);
-
-                    notifications.splice(index, 1);
+                    removeNotification(this);
                 }
                 };
 
                 notifications.push(notification);
                 $timeout(function () {
-                    var index = notifications.indexOf(notification);
-
-                    notifications.splice(index, 1);
+                    removeNotification(notification);
                 }, 5000);
             },
             acknowledgeNotification: function (notification) {
-                var index = notifications.indexOf(notification);
-
-                notifications.splice(index, 1);
+                removeNotification(notification);
             },
             getNotifications: function () {
                 return notifications;
