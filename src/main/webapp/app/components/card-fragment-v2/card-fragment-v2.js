@@ -81,7 +81,7 @@
         }
 
         if (ctrl.card.color) {
-            container.style.borderTop = '4px solid ' + ctrl.card.color;
+            container.style.backgroundColor = ctrl.card.color;
         }
 
         ctrl.$onDestroy = function () {
