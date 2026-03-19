@@ -153,6 +153,13 @@
             Card.updateColor(ctrl.card.id, color).then(function () {
                 ctrl.card.color = color;
                 EventBus.emit('refreshCardCache-' + ctrl.card.id, true);
+                Notification.addAutoAckNotification('success', {
+                    key: 'notification.card.color.update.success'
+                }, false);
+            }, function () {
+                Notification.addAutoAckNotification('error', {
+                    key: 'notification.card.color.update.error'
+                }, false);
             });
         }
 
@@ -160,6 +167,13 @@
             Card.removeColor(ctrl.card.id).then(function () {
                 ctrl.card.color = null;
                 EventBus.emit('refreshCardCache-' + ctrl.card.id, true);
+                Notification.addAutoAckNotification('success', {
+                    key: 'notification.card.color.remove.success'
+                }, false);
+            }, function () {
+                Notification.addAutoAckNotification('error', {
+                    key: 'notification.card.color.remove.error'
+                }, false);
             });
         }
 
