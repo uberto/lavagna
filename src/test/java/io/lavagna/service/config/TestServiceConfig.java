@@ -19,6 +19,8 @@ package io.lavagna.service.config;
 import io.lavagna.common.LavagnaEnvironment;
 import io.lavagna.config.DataSourceConfig;
 import io.lavagna.service.DatabaseMigrator;
+import org.apache.commons.lang3.ArrayUtils;
+import org.flywaydb.core.api.MigrationVersion;
 import org.mockito.Mockito;
 import org.springframework.context.annotation.Bean;
 import org.springframework.messaging.simp.SimpMessageSendingOperations;
@@ -39,12 +41,14 @@ public class TestServiceConfig {
 
 	@Bean
 	public DatabaseMigrator migrator(LavagnaEnvironment env, DataSource dataSource) {
-		return new DatabaseMigrator(env, dataSource, DataSourceConfig.LATEST_STABLE_VERSION);
+		boolean isDev = ArrayUtils.contains(env.getActiveProfiles(), "dev");
+		return new DatabaseMigrator(env, dataSource, isDev ? MigrationVersion.LATEST : DataSourceConfig.LATEST_STABLE_VERSION);
 	}
 
 	@Bean
 	public LavagnaEnvironment lavagnaEnvironment() {
 		MockEnvironment m = new MockEnvironment();
+		m.setActiveProfiles("dev");
 		String dialect = System.getProperty("datasource.dialect", "HSQLDB");
 		for (Entry<String, String> kv : datasourceConf().get(dialect).entrySet()) {
 			m.setProperty(kv.getKey(), kv.getValue());
